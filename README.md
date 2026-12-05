@@ -36,4 +36,4 @@ scripts/       git hook checks, GitHub setup, skill switching
 .claude/       skills for Claude Code (active and parked)
 ```
 
-The code is private and unlicensed. Third-party skills in `.claude/` keep their own MIT or Apache-2.0 licences.
+The repo is public on GitHub, but the code is unlicensed: no open-source licence is granted (see ADR-008). Third-party skills in `.claude/` keep their own MIT or Apache-2.0 licences.

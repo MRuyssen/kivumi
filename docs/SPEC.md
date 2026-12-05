@@ -307,7 +307,7 @@ Conventions, as written in the `kivumi-github-workflow` skill:
 | Mobile | capacitor-react, capacitor-plugins | capawesome-team/skills | MIT | Parked |
 | Mobile | tailwind-capacitor, safe-area-handling, capacitor-native-feel, capacitor-keyboard, debugging-capacitor, capacitor-testing, capacitor-app-store | [Cap-go/capgo-skills](https://github.com/Cap-go/capgo-skills) | MIT | Parked |
 | Skill authoring | skill-creator | anthropics/skills | Apache-2.0 | Parked |
-| Kivumi | kivumi-github-workflow, planner-modules, dayflow-calendar, dexie-data, i18n-en-ja | this repo | private | Active |
+| Kivumi | kivumi-github-workflow, planner-modules, dayflow-calendar, dexie-data, i18n-en-ja | this repo | unlicensed | Active |
 
 Rules:
 
@@ -353,7 +353,7 @@ Open questions:
 
 ## Dependencies and licences
 
-Every library is MIT or Apache-2.0, so the app's own code can stay private and unlicensed; the shipped app only needs an "open-source licences" screen listing their notices.
+Every library is MIT or Apache-2.0, so the app's own code can stay unlicensed (the repo is public, ADR-008, but no licence is granted); the shipped app only needs an "open-source licences" screen listing their notices.
 
 | Dependency | Used for | Licence or cost |
 | --- | --- | --- |

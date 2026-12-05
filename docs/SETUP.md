@@ -27,9 +27,11 @@ The pre-commit hook runs the unit tests; the commit-msg hook checks the Conventi
 ```bash
 gh auth login
 gh auth refresh -s project
-gh repo create kivumi --private --source . --push
+gh repo create kivumi --public --source . --push
 scripts/github-setup.sh <your-login>/kivumi
 ```
+
+The repo is public (ADR-008): on a free GitHub plan that is what makes branch protection and Pages available. Never commit secrets; `.env` and `.mcp.json` are git-ignored.
 
 The script creates the five phase milestones and the "Kivumi" Projects board with the Phase, Module, Platform and Size fields. Then, in the GitHub web UI:
 
@@ -37,7 +39,7 @@ The script creates the five phase milestones and the "Kivumi" Projects board wit
 2. **Status options** on the board: Backlog, Ready, In progress, In review, Done.
 3. **Board workflows:** turn on auto-add for this repo, "Item closed" to Done, "Pull request merged" to Done, new items to Backlog.
 4. **Branch protection** on `main`: require a pull request and the `build` check. Don't require approvals; Claude merges its own PRs when the merge checklist passes.
-5. **Pages** (optional, for Eri's home-screen app in stage A): Settings, Pages, source "GitHub Actions". On a free GitHub plan Pages needs a public repo; otherwise deploy `dist/` to Cloudflare Pages.
+5. **Pages** (for Eri's home-screen app in stage A): Settings, Pages, source "GitHub Actions".
 
 ## 4. GitHub MCP server for Claude Code (recommended)
 

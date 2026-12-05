@@ -2,8 +2,7 @@ name: Deploy web app
 
 # Publishes the web build to GitHub Pages on every push to main: this is the version Eri
 # adds to her iPhone home screen in stage A. Enable Pages (source: GitHub Actions) in the
-# repo settings first. GitHub Pages on a private repo needs a paid GitHub plan; for a free
-# setup, keep the repo public or deploy to Cloudflare Pages instead.
+# repo settings first. The repo is public (ADR-008), which keeps Pages free.
 
 on:
   push:

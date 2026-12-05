@@ -82,5 +82,5 @@ Fields: Module platform · Platform Android · Phase 0 · Size M
 Fields: Module platform · Platform web · Phase 0 · Size S
 
 - Enable Pages with GitHub Actions as the source; `pages.yml` already builds with the right base path.
-- On the free plan this needs a public repo; if the repo stays private, deploy elsewhere for free (for example Cloudflare Pages) and note it in an ADR.
+- The repo is public (ADR-008), so Pages is free; it was enabled during setup.
 - Done when the site opens on Eri's iPhone in Safari and can be added to the home screen.

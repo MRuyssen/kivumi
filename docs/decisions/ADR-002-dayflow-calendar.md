@@ -24,6 +24,6 @@ Loses easy upgrades and still carries the MIT notice.
 EventCalendar (MIT) is a good fallback. Schedule-X keeps drag-and-drop in paid packages. FullCalendar's free edition lacks the board view.
 
 ## Consequences
-- The app's own code stays private and unlicensed; DayFlow's MIT notice goes on an in-app licences screen.
+- The app's own code stays unlicensed (the repo itself is public, see ADR-008); DayFlow's MIT notice goes on an in-app licences screen.
 - DayFlow is young (v3.8): upgrades are deliberate, one per PR, after reading its changelog.
 - DayFlow Pro and its CalDAV, Google and Outlook sync packages are not used.
