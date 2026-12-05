@@ -1,0 +1,11 @@
+# Git hooks (installed by `npm install` through the "prepare" script).
+# Never bypass with --no-verify: green unit tests are what makes autonomous merging safe.
+pre-commit:
+  commands:
+    unit-tests:
+      run: npx vitest run --reporter=dot
+
+commit-msg:
+  commands:
+    conventional-commit:
+      run: node scripts/check-commit-msg.mjs {1}

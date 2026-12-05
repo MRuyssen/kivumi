@@ -1,0 +1,21 @@
+{
+  "name": "kivumi-mobile-tests",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "doctor": "mobilewright doctor",
+    "devices": "mobilewright devices",
+    "test": "mobilewright test",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@mobilewright/test": "1.0.0",
+    "@playwright/test": "1.65.2",
+    "@types/node": "22.20.7",
+    "mobilewright": "1.0.0",
+    "typescript": "7.0.2"
+  }
+}

@@ -1,0 +1,42 @@
+name: Deploy web app
+
+# Publishes the web build to GitHub Pages on every push to main: this is the version Eri
+# adds to her iPhone home screen in stage A. Enable Pages (source: GitHub Actions) in the
+# repo settings first. GitHub Pages on a private repo needs a paid GitHub plan; for a free
+# setup, keep the repo public or deploy to Cloudflare Pages instead.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - id: pages
+        uses: actions/configure-pages@v6
+      - run: npm run build -- --base "${{ steps.pages.outputs.base_path }}/"
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+      - id: deployment
+        uses: actions/deploy-pages@v5

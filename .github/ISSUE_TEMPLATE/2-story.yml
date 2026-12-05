@@ -1,0 +1,58 @@
+name: Story
+description: One user-visible behaviour, small enough for one pull request.
+type: Story
+body:
+  - type: textarea
+    id: story
+    attributes:
+      label: Story
+      placeholder: As a <user>, I want <capability>, so that <benefit>.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Gherkin scenarios in the user's words; one scenario per observable outcome.
+      placeholder: |
+        Scenario: <name>
+          Given <state>
+          When <action>
+          Then <result>
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+  - type: dropdown
+    id: module
+    attributes:
+      label: Module
+      options:
+        - calendar
+        - routines
+        - reminders
+        - clock
+        - focus
+        - sync
+        - platform
+        - board
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options: [all, web, Android, iOS]
+  - type: dropdown
+    id: phase
+    attributes:
+      label: Phase
+      options: ["0", "1", "2", "3", "4"]
+  - type: dropdown
+    id: size
+    attributes:
+      label: Size
+      description: L stories are split before work starts.
+      options: [S, M, L]

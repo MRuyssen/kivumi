@@ -1,0 +1,33 @@
+name: Task
+description: A technical step inside a story or feature.
+type: Task
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      placeholder: "- [ ] ..."
+  - type: dropdown
+    id: module
+    attributes:
+      label: Module
+      options:
+        - calendar
+        - routines
+        - reminders
+        - clock
+        - focus
+        - sync
+        - platform
+        - board
+  - type: dropdown
+    id: size
+    attributes:
+      label: Size
+      options: [S, M, L]
