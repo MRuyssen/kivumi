@@ -4,6 +4,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Kivumi</title>
+    <!-- CSS cascade layer order, declared before any stylesheet loads so import order can't change it.
+         DayFlow's styles sit in "dayflow": above Tailwind's reset, below Kivumi's components and utilities. -->
+    <style>
+      @layer properties, theme, base, dayflow, components, utilities;
+    </style>
   </head>
   <body>
     <div id="root"></div>
