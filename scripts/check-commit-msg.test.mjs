@@ -24,4 +24,20 @@ describe('checkCommitMessage', () => {
     expect(result.ok).toBe(false);
     expect(result.reason).toContain(reason);
   });
+
+  it.each([
+    'docs: update setup\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>',
+    'chore: bump vitest\n\nco-authored-by: claude <someone@example.com>',
+    'fix(clock): correct the Tokyo offset (#3)\n\nCo-authored-by: Someone <noreply@anthropic.com>',
+    'feat(focus): start a countdown (#9)\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)',
+  ])('rejects Claude attribution in "%s"', (message) => {
+    const result = checkCommitMessage(message);
+    expect(result.ok).toBe(false);
+    expect(result.reason).toContain('attribution');
+  });
+
+  it('accepts a body that only talks about Claude Code', () => {
+    const message = 'docs(platform): explain how Claude Code picks up skills\n\nCo-Authored-By: Eri <eri@example.com>';
+    expect(checkCommitMessage(message).ok).toBe(true);
+  });
 });
