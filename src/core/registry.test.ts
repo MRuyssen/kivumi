@@ -3,13 +3,17 @@ import { createRegistry } from './registry';
 import type { KivumiModule } from './module';
 
 const View = () => null;
-const module = (overrides: Partial<KivumiModule>): KivumiModule => ({
-  id: 'calendar',
-  label: 'Calendar',
-  order: 1,
-  View,
-  ...overrides,
-});
+const module = (overrides: Partial<KivumiModule>): KivumiModule => {
+  const id = overrides.id ?? 'calendar';
+  return {
+    id,
+    labelKey: `${id}.label`,
+    order: 1,
+    View,
+    messages: { en: { [`${id}.label`]: id }, ja: { [`${id}.label`]: id } },
+    ...overrides,
+  };
+};
 
 describe('createRegistry', () => {
   it('orders modules for navigation by their order value', () => {
@@ -22,9 +26,7 @@ describe('createRegistry', () => {
   });
 
   it('rejects two modules with the same id', () => {
-    expect(() => createRegistry([module({}), module({ label: 'Other' })])).toThrow(
-      'Duplicate module id "calendar"',
-    );
+    expect(() => createRegistry([module({}), module({ order: 2 })])).toThrow('Duplicate module id "calendar"');
   });
 
   it('merges the tables of all modules', () => {
@@ -46,7 +48,22 @@ describe('createRegistry', () => {
 
   it('finds a module by id', () => {
     const registry = createRegistry([module({})]);
-    expect(registry.get('calendar')?.label).toBe('Calendar');
+    expect(registry.get('calendar')?.labelKey).toBe('calendar.label');
     expect(registry.get('missing')).toBeUndefined();
+  });
+
+  it('merges the messages of all modules with the core messages, per language', () => {
+    const registry = createRegistry([
+      module({ id: 'calendar', messages: { en: { 'calendar.label': 'Calendar' }, ja: { 'calendar.label': 'カレンダー' } } }),
+      module({ id: 'focus', messages: { en: { 'focus.label': 'Focus' }, ja: { 'focus.label': '集中' } } }),
+    ]);
+    expect(registry.messages.en).toMatchObject({ 'app.language': 'Language', 'calendar.label': 'Calendar', 'focus.label': 'Focus' });
+    expect(registry.messages.ja).toMatchObject({ 'app.language': '言語', 'calendar.label': 'カレンダー', 'focus.label': '集中' });
+  });
+
+  it('rejects a message key outside the module namespace', () => {
+    expect(() =>
+      createRegistry([module({ id: 'focus', messages: { en: { 'calendar.label': 'x' }, ja: { 'calendar.label': 'x' } } })]),
+    ).toThrow('Module "focus" defines message "calendar.label"; its keys start with "focus."');
   });
 });
