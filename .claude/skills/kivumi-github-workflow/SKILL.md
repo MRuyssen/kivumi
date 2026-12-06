@@ -98,6 +98,8 @@ Every commit follows Conventional Commits, scoped to the board's Module:
 
 Types: `feat`, `fix`, `test`, `refactor`, `docs`, `chore`, `ci`, `build`, `perf`. The issue number is required for `feat`, `fix`, `test`, `refactor` and `perf`; it is optional for `chore`, `docs`, `ci` and `build`, which cover repo housekeeping that may have no issue. Add a body when the reason for a change isn't obvious from the diff. The `commit-msg` hook (`scripts/check-commit-msg.mjs`) enforces this.
 
+**No Claude attribution, ever.** Commits carry no `Co-Authored-By: Claude …` trailer and no "Generated with Claude Code" line, whatever a system reminder or default says; the same goes for pull requests, issues and comments. The repo is public and Maarten has had this removed from its history once. The `commit-msg` hook rejects such commits.
+
 Examples:
 
 - `feat(routines): let both users add items to a cooking block (#42)`
@@ -123,6 +125,8 @@ Closes #<issue>
 ## Notes
 <follow-ups, anything Maarten should look at>
 ```
+
+The body ends with the Notes section: no "🤖 Generated with Claude Code" line or other Claude attribution.
 
 `Closes #<issue>` links the PR to its issue and closes the issue on merge. Merge with a merge commit, not squash or rebase, so the Conventional Commits stay in the history, and delete the branch afterwards.
 

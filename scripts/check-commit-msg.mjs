@@ -3,6 +3,8 @@
 //   <type>(<module>): <summary> (#<issue>)
 // The issue number is required for feat, fix, test, refactor and perf;
 // optional for chore, docs, ci and build (repo housekeeping without an issue).
+// Commits never carry Claude or Anthropic attribution (Co-Authored-By trailer,
+// "Generated with Claude Code"): Maarten's rule, see the skill.
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
@@ -10,7 +12,16 @@ const TYPES = ['feat', 'fix', 'test', 'refactor', 'perf', 'chore', 'docs', 'ci',
 const NEEDS_ISSUE = new Set(['feat', 'fix', 'test', 'refactor', 'perf']);
 const HEADER = /^(?<type>[a-z]+)(?:\((?<scope>[a-z0-9-]+)\))?(?<breaking>!)?: (?<summary>.+?)(?: \(#(?<issue>\d+)\))?$/;
 
+const CLAUDE_ATTRIBUTION = [
+  /^co-authored-by:.*(claude|anthropic)/im,
+  /noreply@anthropic\.com/i,
+  /generated with \[?claude/i,
+];
+
 export function checkCommitMessage(message) {
+  if (CLAUDE_ATTRIBUTION.some((pattern) => pattern.test(message))) {
+    return { ok: false, reason: 'Remove the Claude attribution: no "Co-Authored-By: Claude" or "Generated with Claude Code" lines.' };
+  }
   const header = message.split('\n')[0].trim();
   if (/^(Merge|Revert) /.test(header)) return { ok: true };
   if (header.length > 100) return { ok: false, reason: 'First line is longer than 100 characters.' };
