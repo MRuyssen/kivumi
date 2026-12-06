@@ -9,7 +9,7 @@ Kivumi is used by an English and Japanese-speaking couple. Both languages are fi
 
 ## Rules
 
-- **No hard-coded visible strings.** Every label, button, message, notification and aria-label goes through the translation layer set up in `src/core/` (the Phase 0 story picks the library). Tests may assert on English text.
+- **No hard-coded visible strings.** Every label, button, message, notification and aria-label goes through the translation layer in `src/core/i18n/`: a small layer of Kivumi's own, no library. Components call `useI18n().t('key', { values })`; the shell's texts are in `src/core/messages.ts`, each feature's in its `messages.ts` (exported on its `KivumiModule`). The chosen language is kept in localStorage; until someone chooses, the app follows the device language. Tests may assert on English text.
 - **Keys** are namespaced by module and say what the text is for: `routines.cooking.addItem`, `reminders.notification.startsIn`.
 - **Both languages in the same commit.** Adding a key to English without Japanese fails the unit test that compares the two key sets.
 - **Interpolation, never concatenation.** Word order differs between English and Japanese: `"{{title}} starts in {{minutes}} minutes"` / `"{{title}}まであと{{minutes}}分"`.
