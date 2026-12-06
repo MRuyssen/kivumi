@@ -1,0 +1,10 @@
+/* DayFlow's styles in their own cascade layer (order set in src/index.css). */
+@import "@dayflow/core/dist/styles.css" layer(dayflow);
+
+@layer components {
+  /* Fill the calendar section instead of DayFlow's fixed height (800px, 550px on phones). */
+  .df-calendar-wrapper,
+  .df-calendar-container {
+    height: 100%;
+  }
+}

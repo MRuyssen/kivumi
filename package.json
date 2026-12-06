@@ -17,6 +17,10 @@
     "prepare": "lefthook install || echo 'lefthook: run git init first, then npm run prepare'"
   },
   "dependencies": {
+    "@dayflow/core": "3.8.1",
+    "@dayflow/plugin-drag": "1.6.2",
+    "@dayflow/plugin-localization": "1.7.0",
+    "@dayflow/react": "3.8.1",
     "dexie": "4.4.7",
     "react": "19.3.1",
     "react-dom": "19.3.1"

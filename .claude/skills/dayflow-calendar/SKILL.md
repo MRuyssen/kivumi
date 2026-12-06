@@ -19,6 +19,8 @@ Before using an API you haven't used in this repo yet, read its page from the do
 | `@dayflow/plugin-localization` | Calendar strings in Japanese (`ja` locale) |
 | `@dayflow/plugin-board` | Later phase: Kanban view of tasks |
 
+Versions are pinned exactly: core and react 3.8.1; the plugins version separately (plugin-drag 1.6.2, plugin-localization 1.7.0).
+
 Not used: the CalDAV, Google and Outlook sync packages (Kivumi has no external calendars) and anything from DayFlow Pro.
 
 ## How Kivumi maps onto DayFlow
@@ -33,6 +35,12 @@ Not used: the CalDAV, Google and Outlook sync packages (Kivumi has no external c
 DayFlow holds a view of the data, not the data. Every change a person makes in the calendar goes through DayFlow's callbacks (`onEventCreate`, `onEventUpdate`, `onEventDrop`, `onEventResize`, `onEventDelete`, `onEventsUpdate`) into Kivumi's repositories in `src/data/`. The calendar then re-renders from the repository's live query. Never keep state only inside DayFlow.
 
 Times: repositories store UTC with a time zone; convert at the boundary so DayFlow receives `Date` objects in the viewer's local time.
+
+## Setup in Kivumi
+
+- `src/features/calendar/calendar-config.ts` builds DayFlow's config from the app language (`locale`, the `ja` locale from the localization plugin, 24-hour times).
+- **Styles:** DayFlow's `styles.css` bundles its own unlayered Tailwind reset, which would override Kivumi's utilities. `calendar.css` imports it into the `dayflow` cascade layer; `index.html` declares the layer order (properties, theme, base, dayflow, components, utilities) before any stylesheet loads. Kivumi overrides of DayFlow styles go in `@layer components`. DayFlow's fixed calendar height is replaced by 100% of the calendar section there.
+- **Unit tests:** jsdom has no `matchMedia`; `src/test-setup.ts` stubs it so DayFlow renders its desktop layout.
 
 ## Mobile
 

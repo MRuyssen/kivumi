@@ -10,7 +10,7 @@ Accepted
 Kivumi needs switchable day, week, month and agenda views, drag-and-drop, mobile layouts, multiple colour-coded calendars and Japanese. Building that from scratch would take most of the project's time.
 
 ## Decision
-Use DayFlow (`@dayflow/react`, `@dayflow/core`, `@dayflow/plugin-drag`, `@dayflow/plugin-localization`; later `@dayflow/plugin-board`), MIT, version 3.8.1, installed from npm with exact versions. Kivumi's data layer stays the source of truth; DayFlow renders it and reports changes through its callbacks. See the `dayflow-calendar` skill.
+Use DayFlow (`@dayflow/react`, `@dayflow/core`, `@dayflow/plugin-drag`, `@dayflow/plugin-localization`; later `@dayflow/plugin-board`), MIT, core and react at version 3.8.1, installed from npm with exact versions (the plugins have their own version numbers: plugin-drag 1.6.2, plugin-localization 1.7.0). Kivumi's data layer stays the source of truth; DayFlow renders it and reports changes through its callbacks. See the `dayflow-calendar` skill.
 
 ## Alternatives Considered
 
