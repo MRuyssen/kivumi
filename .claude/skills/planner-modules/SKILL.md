@@ -33,9 +33,9 @@ A feature never imports another feature. When two features need the same thing, 
 
 ## The contract
 
-`src/core/module.ts` defines `KivumiModule`: `id`, `label`, `order`, `View`, and optional `tables` (Dexie table definitions this module owns). Extend the interface in `core/` when every module needs a new capability (for example settings panels or menu items); never add feature-specific fields to it.
+`src/core/module.ts` defines `KivumiModule`: `id`, `labelKey` (translation key of its navigation name), `order`, `View`, `messages` (its English and Japanese texts, every key starting with `<id>.`), and optional `tables` (Dexie table definitions this module owns). Extend the interface in `core/` when every module needs a new capability (for example settings panels or menu items); never add feature-specific fields to it.
 
-`createRegistry` (in `src/core/registry.ts`) sorts modules for navigation and fails fast on a duplicate id or on two modules claiming the same table. Its tests in `registry.test.ts` are the safety net for the contract: extend them whenever the contract grows.
+`createRegistry` (in `src/core/registry.ts`) sorts modules for navigation, merges every module's messages with the core's, and fails fast on a duplicate id, on two modules claiming the same table, or on a message key outside the module's namespace. Its tests in `registry.test.ts` are the safety net for the contract: extend them whenever the contract grows.
 
 ## Adding a feature
 
@@ -59,6 +59,6 @@ Features never call Capacitor plugins or browser notification APIs directly. The
 
 ## Strings and styling
 
-- Every visible string goes through the translation layer (see `i18n-en-ja`). The `label` field becomes a translation key once i18n exists.
+- Every visible string goes through the translation layer (see `i18n-en-ja`): the module's texts sit in its `messages.ts`, and components read them with `useI18n().t(key)`.
 - Styling is Tailwind utility classes in the component; shared design tokens live in `src/index.css` under `@theme`.
 - Locate UI in tests by role, label and text, which also keeps the app accessible.
