@@ -8,4 +8,5 @@ export const calendarModule: KivumiModule = {
   order: 1,
   View: CalendarView,
   messages: calendarMessages,
+  tables: { blocks: 'id, spaceId, start' },
 };

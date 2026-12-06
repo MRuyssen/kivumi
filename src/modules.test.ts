@@ -13,3 +13,11 @@ describe('#4 Every text has both languages', () => {
     }
   });
 });
+
+describe('database schema', () => {
+  it('the modules declare exactly the tables of schema version 1', () => {
+    // Version 1 is released. If this fails, a module changed its tables: add schema
+    // version 2 in src/data/db.ts with an upgrade and a test, then update this list.
+    expect(registry.tables).toEqual({ blocks: 'id, spaceId, start' });
+  });
+});
