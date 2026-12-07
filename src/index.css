@@ -1,2 +1,15 @@
 /* The cascade layer order (properties, theme, base, dayflow, components, utilities) is declared in index.html. */
 @import "tailwindcss";
+
+/* Room for the phone's status bar and navigation bar. In the Android app Capacitor sets the
+   --safe-area-inset-* variables; browsers fall back to env(); elsewhere it's 0px. */
+@utility pt-safe {
+  padding-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+}
+@utility pb-safe {
+  padding-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+}
+@utility px-safe {
+  padding-left: var(--safe-area-inset-left, env(safe-area-inset-left, 0px));
+  padding-right: var(--safe-area-inset-right, env(safe-area-inset-right, 0px));
+}

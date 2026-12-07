@@ -14,9 +14,12 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "e2e": "playwright test",
+    "android:sync": "vite build && cap sync android",
     "prepare": "lefthook install || echo 'lefthook: run git init first, then npm run prepare'"
   },
   "dependencies": {
+    "@capacitor/android": "8.6.3",
+    "@capacitor/core": "8.6.3",
     "@dayflow/core": "3.8.1",
     "@dayflow/plugin-drag": "1.6.2",
     "@dayflow/plugin-localization": "1.7.0",
@@ -26,6 +29,7 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@capacitor/cli": "8.6.3",
     "@playwright/test": "1.65.2",
     "@tailwindcss/vite": "4.3.5",
     "@testing-library/jest-dom": "8.0.0",

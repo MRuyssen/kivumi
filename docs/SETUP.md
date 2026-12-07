@@ -73,7 +73,10 @@ Edit the `Test stage:` line in `CLAUDE.md` in a `chore` or `docs` commit. CI pic
 
 ## 8. Phones
 
-- **Android (Phase 0):** the Capacitor Android project comes from a Phase 0 task. Daily development: `npx cap run android --live-reload --host <laptop IP> --port 5173`.
+- **Android:** the Capacitor project is in `android/` (app id `app.kivumi`, Capacitor 8). Needs Android Studio, JDK 21 and the Android SDK.
+  - Once on the phone: Settings, About phone, tap "Build number" seven times; then Developer options, turn on **USB debugging**. Connect it by USB and accept the prompt; `adb devices` lists it.
+  - Install the current build: `npm run android:sync`, then `npx cap run android` and pick the phone (or `npx cap open android` and press Run in Android Studio).
+  - Daily development with live reload: start `npx vite --host 0.0.0.0`, then `npx cap run android --live-reload --host <laptop IP> --port 5173`. Laptop and phone must be on the same Wi-Fi. Web changes then show on the phone at once; run `npm run android:sync` again after native changes or new plugins.
 - **Eri, stage A:** the Pages build, added to her iPhone home screen from Safari.
 - **Eri, stage B (after the Phase 2 gate):** Apple Developer Program, TestFlight with Eri as an internal tester.
 - **Mobile tests:** `tests/mobile/README.md`, once the native projects exist.

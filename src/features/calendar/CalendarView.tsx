@@ -10,7 +10,7 @@ export function CalendarView() {
   const calendar = useCalendarApp(config);
 
   return (
-    <section aria-labelledby="calendar-heading" className="flex h-[calc(100dvh-4.5rem)] flex-col p-2 sm:p-4">
+    <section aria-labelledby="calendar-heading" className="flex h-full flex-col p-2 sm:p-4">
       <h2 id="calendar-heading" className="sr-only">
         {t('calendar.label')}
       </h2>
